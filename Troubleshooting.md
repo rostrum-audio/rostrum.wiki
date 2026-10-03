@@ -124,7 +124,7 @@ name:
 | "… Automatic assignment is off." | Turn on **Assign automatically**, or assign the app yourself. |
 | "… You took it off its bus." | Assign it again, or use **Settings → Apps → Forget skipped apps**. |
 | "… No bus receives … yet." | Right-click a bus strip → **Receives Automatically** and choose that kind. |
-| "Chose its own output in its settings, so Rostrum leaves it there" | Set the app's output back to its default in the app's own audio settings, or assign it yourself. |
+| "Chose its own output in its settings, so Rostrum leaves it there" | The app sends audio to a device other than your headphones or default output. Set it back to the default in the app's own audio settings, or assign it yourself. |
 | "Audio tools, OBS and screen readers are never assigned automatically" | This is intended. Assign it yourself if you really want it on a bus. |
 | **Unassigned**, with no reason | Rostrum did not recognise the app. Assign it and leave **Always** on. |
 

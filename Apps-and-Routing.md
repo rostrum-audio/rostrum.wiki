@@ -43,8 +43,10 @@ Some apps are never placed automatically:
   Carla, DAWs and Orca. The row says "Audio tools, OBS and screen readers are never assigned
   automatically".
 - **Apps that picked their own output.** If you chose a specific output device in an app's own
-  settings (for example Discord's output device), Rostrum leaves it there and says "Chose its own
-  output in its settings, so Rostrum leaves it there".
+  settings (for example Discord's output device set to HDMI), Rostrum leaves it there and says
+  "Chose its own output in its settings, so Rostrum leaves it there". Choosing your headphones or
+  your default output doesn't count: some apps, such as Minecraft, name the default device by
+  themselves, and Rostrum still places them.
 
 Automatic placements last only while Rostrum runs. They are not saved as rules, so a guess never
 outlives Rostrum. To keep a placement, turn on **Always** for that app.
