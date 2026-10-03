@@ -107,7 +107,7 @@ of the menu entry its match finds. Apps with no icon get a generic one.
 
 ### Taking an app off its bus
 
-Unassign an app (drag it off the strips, press **✕** on its chip, or choose **Unassign**) and it
+Unassign an app (drag it off the strips, or choose **Unassign** in its chip's menu) and it
 goes back to your default output. Rostrum also stops placing that app automatically, and its row
 says "You took it off its bus." Steam games are remembered one by one, so taking one Proton game off
 its bus does not affect others.

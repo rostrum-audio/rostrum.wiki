@@ -83,8 +83,8 @@ Each app playing into a bus shows as a chip on the strip, with the app's icon:
   to take it off its bus; it then plays on your default output, as it would without Rostrum.
 - The chip's **options** button offers **Move to** and **Unassign**, so you can do the same from
   the keyboard.
-- The **✕** button unassigns the app.
-- A chip for an app Rostrum placed by itself explains why in its tooltip.
+- When the name is too long for the strip, hover the chip to see it in full. A chip for an app
+  Rostrum placed by itself also explains why in its tooltip.
 - When a strip has more apps than fit, **+N more** opens the Apps page showing only that bus.
 - An empty strip says **Drop an app here**.
 
