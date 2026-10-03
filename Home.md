@@ -43,15 +43,20 @@ testing, and X11 is a fallback. See the [FAQ](FAQ).
 | Two mixes | Each bus goes to Headphones, Stream or Both. By default Music goes only to the stream. |
 | Apps find their bus | Discord goes to Voice, Spotify to Music, Steam and Proton games to Game, Streamer.bot to Alerts. Every automatic placement says why. |
 | Apps remember their bus | Put an app on a bus once with **Always** on, and it lands there every time, even before Rostrum starts at your next login. |
-| Scenes | Recall every level, mute and destination at once from the header, the tray or a global shortcut. Start new scenes from presets. |
+| One app at a time | Each app has its own volume and mute on the Apps page, without touching the rest of its bus. |
+| Scenes | Recall every level, mute and destination at once from the header, the tray or a global shortcut. Start new scenes from presets, and let levels fade between scenes if you like. |
 | OBS in one click | **Set Up OBS** points OBS at `Rostrum Stream Mix` and `Rostrum Mic`, mutes sources that would double your audio, and can undo every change. |
-| Safe by design | The virtual devices live in PipeWire, so audio keeps flowing if Rostrum quits or crashes. |
+| Follows OBS live | LIVE and REC badges in the header, a warning if a stream starts with your mic muted, and Rostrum scenes that follow OBS scenes. |
+| Hotkeys and remote control | Push to talk, push to mute, panic mute and scene hotkeys; the tray; and the `rostrum` command or D-Bus for Stream Deck buttons and scripts. |
+| Auto-ducking | Optional: your mic turns Music down by 12 dB while you speak. |
+| Safe by design | The virtual devices live in PipeWire, so audio keeps flowing if Rostrum quits or crashes. If your mic is unplugged, no other mic goes live on stream by surprise. |
 
 ## Status
 
 The current version is **0.1.0**. There are no packages or release downloads yet, so Rostrum is
-built from source. The planned first feature set is complete and smoke-tested on Kubuntu 26.04; the
-headset, OBS and reboot checks in the
+built from source. The project can build an AppImage for each release, but none has been published
+so far. The planned first feature set is complete and smoke-tested on Kubuntu 26.04; the headset,
+OBS and reboot checks in the
 [manual test plan](https://github.com/rostrum-audio/rostrum/blob/main/docs/manual-tests.md) still
 need testing on real hardware.
 
@@ -60,24 +65,29 @@ need testing on real hardware.
 **Start here**
 
 - [Installation](Installation): requirements, building from source, updating and uninstalling.
-- [Getting Started](Getting-Started): first-time setup, headphones and mic, the default buses, and
-  the two mixes.
+- [Getting Started](Getting-Started): first-time setup, headphones and mic, the default buses, the
+  two mixes, and the tray.
 
 **Using Rostrum**
 
-- [Mixer and Buses](Mixer-and-Buses): faders, mute and solo, destinations, the mic strip and
-  sidetone, adding and editing buses.
-- [Apps and Routing](Apps-and-Routing): how apps get onto buses, automatic placement, rules, and
-  apps that start before Rostrum.
-- [Scenes and Presets](Scenes-and-Presets): saving, switching, presets, import and export.
-- [OBS Setup](OBS-Setup): one-click setup, undo, and the manual steps.
-- [Keyboard Shortcuts](Keyboard-Shortcuts): global shortcuts and keyboard navigation.
+- [Mixer and Buses](Mixer-and-Buses): faders, mute and solo, balance, destinations, the mic strip
+  and sidetone, auto-ducking, undo, Compact View, and the Devices page.
+- [Apps and Routing](Apps-and-Routing): how apps get onto buses, automatic placement, rules,
+  per-app volume and mute, and apps that start before Rostrum.
+- [Scenes and Presets](Scenes-and-Presets): saving, switching, scene order, fades, presets,
+  Recently Deleted, import and export.
+- [OBS Setup](OBS-Setup): one-click setup, undo, the manual steps, LIVE and REC badges, go-live
+  warnings, and following OBS scenes.
+- [Keyboard Shortcuts](Keyboard-Shortcuts): global hotkeys (push to talk, panic mute, scenes and
+  more), on-screen messages and keyboard navigation.
+- [Command Line and D-Bus](Command-Line-and-D-Bus): control Rostrum from a Stream Deck, KDE Connect
+  or a script.
 
 **Help and reference**
 
-- [Troubleshooting](Troubleshooting): PipeWire problems, missing devices, apps not routed, OBS
-  issues, the log file, and resetting Rostrum.
-- [Files and Folders](Files-and-Folders): everything Rostrum writes, and how to remove it.
+- [Troubleshooting](Troubleshooting): PipeWire problems, missing devices, a silent mic, apps not
+  routed, OBS issues, the log file, and resetting Rostrum.
+- [Files and Folders](Files-and-Folders): everything Rostrum writes, backups, and how to remove it.
 - [Privacy and Crash Reports](Privacy-and-Crash-Reports): what leaves your computer, and when.
 - [FAQ](FAQ): short answers to common questions.
 - [Contributing](Contributing): reporting bugs, suggesting features and sending changes.

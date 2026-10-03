@@ -1,6 +1,8 @@
 Rostrum makes two kinds of network request, and only if you allow them: it can send a crash report
 after a crash, and it checks once a day for a new version. Nothing else in Rostrum touches the
-network, apart from talking to OBS's WebSocket server on your own computer.
+network, apart from talking to OBS's WebSocket server on your own computer. Rostrum never listens
+for connections from the network; its remote control works over D-Bus, which is local to your
+desktop session.
 
 You choose both during first-time setup and can change them later in **Settings → Privacy** and
 **Settings → Updates**. The full technical description is
@@ -68,26 +70,52 @@ review them.
 | **Install updates automatically** | On | Download and install new versions by itself. This only applies to the AppImage. |
 
 The first check runs 20 seconds after Rostrum starts, then at most once a day while it runs. It is a
-plain request for the release feed (by default from getrostrum.dev), with Rostrum's version in the
-User-Agent and no cookies. **Settings → Updates → Check now** checks straight away.
+plain request for the release feed, with Rostrum's version in the User-Agent and no cookies.
+**Settings → Updates → Check now** checks straight away, and the switch's description names the
+host it asks.
+
+The feed is `https://getrostrum.dev/releases/latest.json`. That address redirects to the
+`latest.json` file attached to the newest release on GitHub, so a check talks to getrostrum.dev and
+then GitHub. AppImage downloads come from GitHub.
+
+> **No release has been published yet.** Until the first one is, the feed has nothing to serve, so
+> checks fail quietly and **Settings → Updates** says "Could not check". Nothing else happens.
 
 What happens when a new version is out depends on how Rostrum was installed:
 
 | Installed as | What Rostrum does |
 | --- | --- |
 | Built from source | A banner says the new version is out and to pull and rebuild, with **What's New** and **Skip This Version**. |
-| Distribution package | A banner says to update from your software center or package manager. |
-| AppImage | Downloads the new AppImage, checks it against the release checksum, replaces the file, and offers **Restart Now**. With automatic install off, a banner offers **Install** instead. |
+| Distribution package | A banner says to update from your software center or package manager. Rostrum never installs updates itself. |
+| AppImage | Downloads the new AppImage, checks it against the release checksum, replaces the file, and offers **Restart Now**. With automatic install off, a banner offers **Install** instead. If Rostrum cannot write to the AppImage's folder, it only tells you. |
 | Flatpak | Rostrum does not check. Flatpak keeps it up to date. |
 
-Only the source build exists today; see [Installation](Installation). Pre-release versions are
+Only the source build exists today. AppImage builds are planned for each release, and self-update
+applies to them once they are published; see [Installation](Installation). Pre-release versions are
 never offered, and **Skip This Version** hides a version for good.
 
 ## OBS
 
 The OBS integration talks to OBS's WebSocket server on `127.0.0.1` only. Rostrum reads the port and
-password from OBS's own settings on your computer; they are not sent anywhere else. See
-[OBS Setup](OBS-Setup).
+password from OBS's own settings on your computer; they are not sent anywhere else. It is used in
+two ways:
+
+- **Set Up OBS** and **Undo OBS Changes**, when you press them. These are the only requests that
+  change OBS.
+- **Follow OBS while it runs** (**Settings → OBS**, on by default). While OBS runs with its
+  WebSocket server on, Rostrum stays connected and only reads: whether OBS is streaming or
+  recording and for how long, the scene on program, and the scene list. That drives the LIVE and
+  REC badges, go-live warnings and scene mapping. Nothing is stored apart from the scene mapping
+  you choose. When OBS is not running, no connection is attempted. Turn the switch off and Rostrum
+  connects only while the OBS page is open.
+
+See [OBS Setup](OBS-Setup).
+
+## Command line and D-Bus
+
+The `rostrum` command and the `dev.getrostrum.Rostrum1` D-Bus interface only work inside your own
+desktop session. Nothing listens on the network. See
+[Command Line and D-Bus](Command-Line-and-D-Bus).
 
 ## Questions
 

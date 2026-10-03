@@ -1,6 +1,6 @@
 Rostrum's job is to get each app onto the right bus without you wiring anything. This page explains
-how that works in plain terms: automatic placement, your own choices, rules, and what happens at
-login.
+how that works in plain terms: automatic placement, your own choices, rules, volume and mute for
+one app, and what happens at login.
 
 ![The Apps page: what is playing now, and the saved rules](https://raw.githubusercontent.com/rostrum-audio/rostrum/main/docs/screenshots/apps.png)
 
@@ -79,7 +79,31 @@ Each app row on the Apps page has an **Always** switch:
 - **Off**: only this launch goes to the bus. Turning Always off deletes the rule, but the app stays
   on the bus until it quits.
 
-The row also has a meter and a **Volume** slider for that app, on top of its bus fader.
+### Volume and mute for one app
+
+Each row on the Apps page has the app's icon, a meter, a mute button and a **Volume** slider. They
+act on that app alone, on top of its bus fader, so you can turn one game down or silence a browser
+without touching the rest of the bus.
+
+- **With Always on**, the volume and mute are saved in the app's rule, so they belong to the current
+  scene and come back with it. The mute button's tooltip says "Muted. Saved with its rule in this
+  scene."
+- **With Always off**, they last until Rostrum quits ("Muted until Rostrum quits").
+- Turning Always on keeps the volume and mute you have already set.
+- Rostrum only touches an app's own volume once you set something other than 100 % or mute it, and
+  it does not fight a volume or mute you set in another mixer.
+- When Rostrum quits, it unmutes every app it muted, so quitting never leaves an app silent. A saved
+  mute comes back when Rostrum starts. After a crash, an app Rostrum muted stays muted until you
+  unmute it in any mixer.
+
+The rule files for apps that start before Rostrum carry only the bus, never a volume or mute.
+
+### App icons
+
+App rows, saved rules and the chips on the Mixer show each app's icon. For a Steam game it is the
+icon Steam installed for that game, if there is one; otherwise Rostrum uses the icon from the app's
+menu entry or the icon the app reports. A saved rule for an app that is not running takes the icon
+of the menu entry its match finds. Apps with no icon get a generic one.
 
 ### Taking an app off its bus
 

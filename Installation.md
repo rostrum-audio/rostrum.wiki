@@ -2,6 +2,12 @@ There are no packages, AppImages or release downloads for Rostrum yet, so it ins
 into your home folder. This page covers what you need, how to build and install, and how to update
 or remove Rostrum later.
 
+> **About the AppImage.** The project can build an AppImage for each release
+> (`Rostrum-<version>-x86_64.AppImage`, published on the
+> [GitHub releases page](https://github.com/rostrum-audio/rostrum/releases)), but no release has
+> been published yet. When one is, it will need a system as new as Ubuntu 26.04 (glibc 2.43 or
+> newer) on x86_64, and it will update itself. Until then, build from source as below.
+
 ## Requirements
 
 | Component | Version |
@@ -37,7 +43,7 @@ sudo apt install build-essential cmake ninja-build pkg-config extra-cmake-module
   libkf6i18n-dev libkf6globalaccel-dev libkf6statusnotifieritem-dev \
   qml6-module-org-kde-kirigami qml6-module-org-kde-kquickcontrols qml6-module-org-kde-desktop \
   qml6-module-org-kde-kirigamiaddons-formcard qml6-module-org-kde-kitemmodels \
-  qml6-module-qtquick-dialogs qml6-module-qtcore
+  qml6-module-qtquick-dialogs qml6-module-qtcore qt6-svg-plugins
 ```
 
 Build and install into `~/.local`:
@@ -49,8 +55,9 @@ cmake --install build --prefix ~/.local
 ```
 
 Installing into `~/.local` adds the app menu entry, the icon, and the entry Plasma uses to list
-Rostrum's shortcuts in System Settings. Nothing is installed system-wide and you never need root to
-run Rostrum.
+Rostrum's shortcuts in System Settings. It also puts the `rostrum` command in `~/.local/bin`, which
+you can use from scripts (see [Command Line and D-Bus](Command-Line-and-D-Bus)). Nothing is
+installed system-wide and you never need root to run Rostrum.
 
 ## Other distributions
 
@@ -60,18 +67,20 @@ those only on Kubuntu, Debian and Ubuntu (the command above).
 
 | Distro | Base packages |
 | --- | --- |
-| Debian, Ubuntu, Kubuntu | `pipewire` `pipewire-pulse` `wireplumber` `qt6-base-dev` `qt6-websockets-dev` `libpipewire-0.3-dev` `libtomlplusplus-dev` `cmake` `ninja-build` `pkg-config` |
-| Fedora | `pipewire` `pipewire-pulseaudio` `wireplumber` `qt6-qtbase-devel` `qt6-qtwebsockets-devel` `pipewire-devel` `tomlplusplus-devel` `cmake` `ninja-build` `pkgconf-pkg-config` |
-| Arch | `pipewire` `pipewire-pulse` `wireplumber` `qt6-base` `qt6-websockets` `tomlplusplus` `cmake` `ninja` `pkgconf` |
+| Debian, Ubuntu, Kubuntu | `build-essential` `pipewire` `pipewire-pulse` `wireplumber` `qt6-base-dev` `qt6-websockets-dev` `libpipewire-0.3-dev` `libtomlplusplus-dev` `cmake` `ninja-build` `pkg-config` |
+| Fedora | `pipewire` `pipewire-pulseaudio` `wireplumber` `qt6-qtbase-devel` `qt6-qtwebsockets-devel` `pipewire-devel` `tomlplusplus-devel` `gcc-c++` `cmake` `ninja-build` `pkgconf-pkg-config` |
+| Arch | `pipewire` `pipewire-pulse` `wireplumber` `qt6-base` `qt6-websockets` `tomlplusplus` `gcc` `cmake` `ninja` `pkgconf` |
 
-You also need a C++ compiler (for example `build-essential` on Debian and Ubuntu, `gcc-c++` on
-Fedora, or `base-devel` on Arch). The project's CI builds the engine and tools, but not the
-Kirigami app, on Fedora and Arch, so the full app has only been checked on Kubuntu.
+The project's CI builds the full app on Ubuntu 26.04, but only the engine and tools (not the
+Kirigami app) on Fedora and Arch, so the full app has only been built and tried on Kubuntu and
+Ubuntu 26.04.
 
 ## Start Rostrum
 
 Open **Rostrum** from your app menu, or run `~/.local/bin/rostrum`. Only one copy runs at a time:
-starting it again brings the running window to the front.
+starting it again brings the running window to the front. Running `rostrum` with an option such as
+`--toggle-mic` controls the running copy instead; see
+[Command Line and D-Bus](Command-Line-and-D-Bus).
 
 On first start, Rostrum opens first-time setup. Continue with [Getting Started](Getting-Started).
 
@@ -91,14 +100,21 @@ cmake --build build
 cmake --install build --prefix ~/.local
 ```
 
-Quit Rostrum from the tray or **Settings → Quit Rostrum**, then start it again. Your mix keeps
-playing while Rostrum is closed.
+Then choose **Restart Rostrum** from the tray menu or in **Settings → General**. Rostrum quits and
+starts the newly installed build. Your mix keeps playing meanwhile, and a copy restarted from the
+tray while its window was hidden stays in the tray.
+
+Package installs, once there are any, are updated by your package manager. An AppImage, once
+published, downloads and installs new versions by itself; see
+[Privacy and Crash Reports](Privacy-and-Crash-Reports#update-checks).
 
 ## Uninstall
 
 1. Quit Rostrum.
-2. Delete the installed files: `~/.local/bin/rostrum`,
-   `~/.local/share/applications/dev.getrostrum.Rostrum.desktop`, the
+2. Delete the installed files: `~/.local/bin/rostrum`, `~/.local/bin/rostrum-probe`,
+   `~/.local/share/applications/dev.getrostrum.Rostrum.desktop`,
+   `~/.local/share/metainfo/dev.getrostrum.Rostrum.metainfo.xml`,
+   `~/.local/share/dbus-1/interfaces/dev.getrostrum.Rostrum1.xml`, the
    `dev.getrostrum.Rostrum.svg` icons under `~/.local/share/icons/hicolor/`, and
    `~/.local/share/doc/rostrum/`.
 3. Delete Rostrum's settings, state and rule files, listed in

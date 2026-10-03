@@ -21,8 +21,9 @@ still work through PipeWire's PulseAudio service (`pipewire-pulse`). See
 
 ### Is there a package, Flatpak or AppImage?
 
-Not yet. Rostrum is built from source for now. The current version is 0.1.0. See
-[Installation](Installation).
+Not yet. Rostrum is built from source for now. The current version is 0.1.0. The release workflow
+is ready to build an x86_64 AppImage for each release, which will update itself, but none has been
+published yet. See [Installation](Installation).
 
 ### Does Rostrum replace OBS's audio filters?
 
@@ -59,7 +60,12 @@ headphone mix to the headphones you chose, and takes your voice from the mic you
 Your audio keeps playing. The buses live in PipeWire, not in the Rostrum process. Apps stay on their
 buses at the levels they had. What stops is the live part: new apps are not moved, and hotkeys and
 the tray stop. If Rostrum's buses are removed (for example after restarting PipeWire), apps fall back
-to your default output. Rostrum never leaves an app silent.
+to your default output.
+
+When Rostrum quits normally, it puts a ducked bus back to its scene level and unmutes every app it
+muted. After a crash it cannot: a ducked bus stays down (by at most 24 dB) until Rostrum starts
+again, and an app Rostrum muted stays muted until you unmute it on the Apps page or in any other
+mixer.
 
 ### Does Rostrum work with Discord, Steam games and Wine games?
 
@@ -67,10 +73,12 @@ Yes. Discord (and clients like Vesktop) is recognised as voice chat, Steam games
 their Steam app ID, and Wine and Proton games by their program. Games that report no name get a banner
 so you can name them once. See [Apps and Routing](Apps-and-Routing).
 
-### Can I set a volume for one app?
+### Can I set a volume for one app, or mute it?
 
-Yes. Each app on the Apps page has its own **Volume** slider, on top of its bus fader. It is saved
-with the app's rule.
+Yes. Each app on the Apps page has its own **Volume** slider and mute button, on top of its bus
+fader. With **Always** on, both are saved with the app's rule in the current scene; with it off,
+they last until Rostrum quits. See
+[Apps and Routing](Apps-and-Routing#volume-and-mute-for-one-app).
 
 ### How many buses can I have?
 
@@ -79,7 +87,64 @@ Up to 12 per scene, including Mic. See [Mixer and Buses](Mixer-and-Buses).
 ### Why isn't solo saved?
 
 Solo is a live monitoring aid for checking one bus, not part of the mix you want to recall. Rostrum
-never writes it to a scene, so nothing is soloed when you load a scene or restart.
+never writes it to a scene, so nothing is soloed when you load a scene or restart. The same goes for
+push to talk, push to mute and panic mute, and for ducking and scene fades: they act on the live
+mix, and the scene never changes because of them. Ducking and the fade length are settings, not
+part of a scene.
+
+### Can I undo a change?
+
+Yes. **Ctrl+Z** undoes level and bus edits in the live scene, and **Ctrl+Shift+Z** redoes them.
+Undo never covers the mic mute, solo or the holds. Loading another scene clears it. See
+[Mixer and Buses](Mixer-and-Buses#undo-and-redo).
+
+### I deleted a scene by mistake
+
+Open **Scenes → Recently Deleted** and restore it. Deleted scenes are kept for 30 days. See
+[Scenes and Presets](Scenes-and-Presets#recently-deleted).
+
+### Is there push to talk?
+
+Yes. Bind **Push to talk** in **Settings → Hotkeys**: the mic is live only while you hold the keys.
+There is also **Push to mute** and **Panic mute**. None has a shortcut until you set one. See
+[Keyboard Shortcuts](Keyboard-Shortcuts#push-to-talk-push-to-mute-and-panic).
+
+### Can I control Rostrum from a Stream Deck or a script?
+
+Yes. The `rostrum` command and the D-Bus interface can mute the mic, switch scenes, set levels and
+trigger any hotkey action, for example `rostrum --scene "Just Chatting"`. See
+[Command Line and D-Bus](Command-Line-and-D-Bus).
+
+### Does Rostrum open a network port?
+
+No. Remote control goes through D-Bus, which only works inside your own desktop session. The only
+connections Rostrum makes are to OBS on your own computer, and the optional update check and crash
+reports. See [Privacy and Crash Reports](Privacy-and-Crash-Reports).
+
+### Can Rostrum follow my OBS scenes?
+
+Yes. On the OBS page, under **When OBS switches scenes**, pick a Rostrum scene for each OBS scene.
+When OBS puts that scene on program, Rostrum loads it. This needs **Follow OBS while it runs**. See
+[OBS Setup](OBS-Setup#when-obs-switches-scenes).
+
+### Why is my mic silent after I unplugged it and plugged it back in?
+
+It should not be: Rostrum uses your mic again as soon as it comes back. While it is unplugged, the
+stream mic is silent on purpose, so another mic never goes live by surprise. If it stays silent,
+check that PipeWire sees the mic again on the **Devices** page, and see
+[Troubleshooting](Troubleshooting#my-voice-is-not-on-stream). To use another mic while yours is
+unplugged, turn on **Devices → Use another mic while mine is unplugged**.
+
+### Why does my desktop say the mic is in use?
+
+Rostrum's mic meters keep the mic open while they are on screen. With auto-ducking set to listen to
+your mic, Rostrum keeps listening even in the tray, so the mic indicator stays on while the mic is
+live. Mute the mic, or set ducking to **Someone speaks in voice chat**.
+
+### Keep on Top does not keep Compact View on top
+
+On X11 it works. On Plasma Wayland, the desktop may ignore it; its tooltip says so. Use the window
+menu's **Keep Above Others** instead. See [Mixer and Buses](Mixer-and-Buses#compact-view).
 
 ### Does Rostrum need root?
 
@@ -92,7 +157,9 @@ built from source have no crash reporting. See [Privacy and Crash Reports](Priva
 
 ### Is Rostrum translated?
 
-Not yet. The interface is prepared for translation, but no translations ship.
+Not yet. Rostrum is in English only. Every string is ready for translation, and new languages are
+welcome; see
+[CONTRIBUTING.md, Translating](https://github.com/rostrum-audio/rostrum/blob/main/CONTRIBUTING.md#translating).
 
 ### Where do I report a bug or ask for a feature?
 

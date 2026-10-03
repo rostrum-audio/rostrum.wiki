@@ -12,6 +12,7 @@
 - [Scenes and Presets](Scenes-and-Presets)
 - [OBS Setup](OBS-Setup)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Command Line and D-Bus](Command-Line-and-D-Bus)
 
 **Help and reference**
 

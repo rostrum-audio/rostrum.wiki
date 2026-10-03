@@ -8,11 +8,32 @@ Rostrum uses those folders instead of `~/.config` and `~/.local/state`.
 
 | Path | What it is |
 | --- | --- |
-| `~/.config/rostrum/settings.toml` | General options, mixer options, the default scene, your saved headphones and mic, shortcuts, window size and last page. |
+| `~/.config/rostrum/settings.toml` | General and mixer options, ducking, the default scene and scene order, your saved headphones and mic (with Mono headphones and the unplugged-mic choice), shortcuts, OBS options and your OBS scene mapping, window size, Compact View and last page. |
 | `~/.config/rostrum/scenes/*.toml` | One file per scene, for example `live.toml`. |
+| `~/.config/rostrum/trash/` | Deleted scenes, shown in **Scenes → Recently Deleted**. Each is removed for good after 30 days. |
+| `~/.config/rostrum/backups/` | A copy of your setup from just before each **Restore…**, named `before-restore-<time>.toml`. |
 
 All files are plain TOML. **Settings → Advanced → Open config folder** opens this folder. Loading is
 forgiving: an unreadable scene file is skipped, and missing fields take their defaults.
+
+## Back up and restore
+
+**Settings → Advanced → Back Up Settings…** saves your settings, hotkeys, devices and every scene
+to one `.toml` file. The save dialog suggests `rostrum-backup-<date>.toml` in your Documents
+folder. The backup leaves out your crash report and update choices, the window size and Compact
+View, and when apps were last seen.
+
+**Settings → Advanced → Restore…** reads such a file and asks first:
+
+- Settings, hotkeys and devices are replaced, and take effect at once.
+- Scenes with the same name are overwritten. The old versions go to Recently Deleted.
+- Other scenes stay, including ones you made after the backup.
+- Your current setup is saved to `~/.config/rostrum/backups/` first, and a message names the file.
+- **Launch at login** follows the backup.
+
+A scene export or any other file is not a backup: restoring it changes nothing, and Rostrum says
+so. To copy scenes only, use **Export…** and **Import…** on the Scenes page; see
+[Scenes and Presets](Scenes-and-Presets#import-and-export).
 
 ## Logs and crash data
 
@@ -33,7 +54,8 @@ Rostrum writes only these files elsewhere:
 | --- | --- |
 | `~/.config/pipewire/pipewire-pulse.conf.d/50-rostrum.conf` | When your default scene has app rules. Read by PipeWire's PulseAudio service at login. |
 | `~/.config/pipewire/client.conf.d/50-rostrum.conf` | When your default scene has app rules. Read by native PipeWire apps when they start. |
-| `~/.config/autostart/dev.getrostrum.Rostrum.desktop` | While **Launch at login** is on. |
+| `~/.config/autostart/dev.getrostrum.Rostrum.desktop` | While **Launch at login** is on. When Rostrum runs from an AppImage, the entry starts that AppImage. |
+| The file you choose | When you use **Back Up Settings…** or scene **Export…**. |
 | OBS's scene collection | Only when you press **Set Up OBS…** or **Undo OBS Changes** while OBS is closed. Setup first writes a backup next to it, named `<collection file>.rostrum-<date>-<time>.bak`. |
 
 The two rule files set only which bus each app should start on. They are removed when there are no
@@ -47,7 +69,9 @@ Autostart turns the switch off.
 
 Rostrum's buses are devices inside PipeWire, not files. They stay in PipeWire after Rostrum quits,
 which is why your audio keeps playing. They are named, for example, **Rostrum Game**,
-**Rostrum Stream Mix** and **Rostrum Mic**; **Devices → Advanced nodes** lists them all.
+**Rostrum Stream Mix** and **Rostrum Mic**; **Devices → Advanced nodes** lists them all. The links
+between them stay too, so with **Mono headphones** on, your headphones stay mono after Rostrum
+quits.
 
 To remove them, quit Rostrum and run:
 
@@ -58,7 +82,8 @@ systemctl --user restart pipewire pipewire-pulse wireplumber
 ## Removing everything
 
 1. Quit Rostrum.
-2. Delete the files and folders on this page.
+2. Delete the files and folders on this page. Deleting `~/.config/rostrum/` also removes Recently
+   Deleted scenes and restore backups.
 3. Run the `systemctl` command above.
 4. If you installed Rostrum with `cmake --install`, delete the installed program files too. See
    [Installation](Installation#uninstall).

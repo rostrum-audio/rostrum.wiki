@@ -1,7 +1,10 @@
-Rostrum has two kinds of shortcuts: **global shortcuts**, which work from any app while Rostrum
-runs, and **in-app keys** for driving the window from the keyboard.
+Rostrum has two kinds of shortcuts: **global shortcuts** (hotkeys), which work from any app while
+Rostrum runs, and **in-app keys** for driving the window from the keyboard. To control Rostrum
+from a Stream Deck or a script instead, see [Command Line and D-Bus](Command-Line-and-D-Bus).
 
 ## Global shortcuts
+
+These have a shortcut out of the box:
 
 | Action | Default |
 | --- | --- |
@@ -16,14 +19,52 @@ runs, and **in-app keys** for driving the window from the keyboard.
 
 Meta is the Super or Windows key.
 
-- **Mute mic** toggles your mic, the same as the header button and the tray menu.
-- **Mute all playback to stream** toggles the Stream master. Your mic is a separate device, so your
-  voice stays on stream.
-- **Previous scene** and **Next scene** wrap around the scene list.
-- **Load scene 1–4** loads the scene at that position in the Scenes page list. If there is no such
-  scene, Rostrum says so.
+More actions are ready to bind in **Settings → Hotkeys**, with no shortcut until you set one. The
+page groups every action like this:
+
+| Group | Action | What it does |
+| --- | --- | --- |
+| Mic | **Mute mic** | Mutes or unmutes the mic, the same as the header button and the tray menu. |
+| Mic | **Push to talk** | Hold to talk while the mic is muted. Letting go mutes it again. |
+| Mic | **Push to mute** | Hold to mute the mic, for a cough or a sip. Letting go brings it back. |
+| Mic | **Panic mute** | Mutes the mic and everything going to stream at once. Press again to bring both back as they were. |
+| Mic | **Sidetone on or off** | Turns hearing your own mic in the headphones on or off. |
+| Stream and Headphones | **Mute all playback to stream** | Mutes or unmutes the Stream master. Your headphones are not affected, and your mic stays on stream. |
+| Stream and Headphones | **Mute headphones** | Mutes or unmutes the Headphones master. The stream is not affected. |
+| Stream and Headphones | **Stream volume up** / **Stream volume down** | Raises or lowers the Stream master by 5 %. Repeats while held. |
+| Scenes | **Previous scene** / **Next scene** | Steps through the scene list, wrapping around at the ends. |
+| Scenes | **Load scene 1** … **Load scene 8** | Loads the scene at that position in the Scenes page list. If there is no such scene, Rostrum says so. |
+| Buses | **Mute *Game* bus** (one per bus) | Mutes or unmutes that playback bus in the live scene, where it has one. |
 
 Global shortcuts only work while Rostrum is running (it can run hidden in the tray).
+
+### Push to talk, push to mute and panic
+
+- **Push to talk** and **push to mute** act while the keys are held. On desktops that do not report
+  the keys going up, and inside Rostrum's window, each press turns them on or off instead.
+- **Panic mute** stays on through scene switches until you press it again. Then the mic and the
+  stream come back to what the scene says.
+- None of the three is ever saved. They do not change the scene or mark it as changed, and after a
+  restart nothing is held.
+- Muting or unmuting the mic or the stream directly (button, tray, hotkey, command line) ends a
+  hold that says the opposite.
+
+### Scene slots follow the Scenes page
+
+**Load scene 1** to **Load scene 8** count scenes in the order of the Scenes page, and the badge
+next to each scene there shows its number. To change which scene a slot loads, use **Move Up** and
+**Move Down** on the Scenes page instead of rebinding keys. See
+[Scenes and Presets](Scenes-and-Presets#scene-order).
+
+### On-screen messages
+
+When Rostrum's window is not in front, a hotkey that mutes or unmutes the mic or the stream, turns
+panic mute on or off, or switches scenes shows a short message, for example "Mic muted",
+"Stream unmuted", "Panic mute: mic and stream muted" or "Scene: Gaming". On Plasma this uses the
+desktop's on-screen display; elsewhere it is a brief notification. Push to talk and push to mute
+show nothing. The same messages appear for changes from the command line or D-Bus.
+
+Turn them off with **Settings → General → Show hotkey changes on screen**.
 
 ### Changing them
 
@@ -49,6 +90,7 @@ Rostrum's window is focused. Pick a different combination to make it global agai
 | --- | --- | --- |
 | Any page | F6 / Shift+F6 | Move focus between the header, the sidebar and the page |
 | Any page | Ctrl+S | Save the scene |
+| Any page | Ctrl+Z / Ctrl+Shift+Z | Undo / redo a level or bus change in the live scene |
 | Any page | Ctrl+M | Mute or unmute the mic |
 | Any page | Ctrl+Q | Quit |
 | Bus fader | Up / Down (or Right / Left) | Level up or down 1 % |
@@ -57,16 +99,30 @@ Rostrum's window is focused. Pick a different combination to make it global agai
 | Bus fader | 1 / 2 / 3 | Send to Headphones / Stream / Both |
 | Bus fader | F2 | Rename the bus |
 | Bus fader | Menu key | Open the bus's menu |
+| Balance slider | Left / Right | Balance 5 % left or right |
+| Balance slider | Menu key | Open the bus's menu |
 | Master fader | Right / Left | Level up or down 1 % |
 | Master fader | Page Up / Page Down, M | Level up or down 10 %, mute |
+| Compact View fader | M | Mute |
 | Sidebar | Arrow keys, then Enter or Space | Choose and open a page |
 | Scene switcher, header menu | Enter or Space | Open the menu |
 | Scenes page | Enter | Load the selected scene |
+| Scenes page | Alt+Up / Alt+Down | Move the selected scene up or down the list |
 | Renaming | Escape | Cancel |
 | Settings → Hotkeys | Backspace | Clear the focused shortcut |
 
-A focused fader shows its keys in a tooltip. With the mouse, double-clicking a fader resets it to
-0 dB.
+A focused fader shows its keys in a tooltip. Hotkeys you bound in Settings also work inside the
+window when the desktop did not accept them as global shortcuts.
+
+### Double-click to reset
+
+With the mouse, double-click a control to reset it:
+
+| Control | Resets to |
+| --- | --- |
+| Bus fader, master fader, Compact View fader | 0 dB |
+| Mic gain (on the Mic strip or in the mic button's menu) | 100 % |
+| Balance slider | Centre |
 
 ### Keyboard-only workflow
 

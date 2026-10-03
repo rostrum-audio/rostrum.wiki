@@ -5,10 +5,12 @@ If you have not installed Rostrum yet, start with [Installation](Installation).
 
 ## First-time setup
 
-The first time Rostrum starts, it opens **Setup** with seven steps listed on the left. Every
+The first time Rostrum starts, it opens **Setup** with eight steps listed on the left. Every
 choice applies as soon as you make it, and everything can be changed later in Settings.
 
 ![First-time setup, step 1 of 7: a step list on the left, and how apps go to buses and buses go to your headphones and to OBS](https://raw.githubusercontent.com/rostrum-audio/rostrum/main/docs/screenshots/wizard.png)
+
+*This screenshot is from before the OBS step was added, so it lists seven steps.*
 
 | Step | What you do |
 | --- | --- |
@@ -18,13 +20,18 @@ choice applies as soon as you make it, and everything can be changed later in Se
 | 4. Apps and Buses | Choose whether to **Put apps on buses automatically**, and see which kind of app each bus receives and where it goes. |
 | 5. Startup | **Launch Rostrum at login** (recommended) and **Start hidden in the tray**. This step also shows the first three hotkeys. |
 | 6. Privacy and Updates | Crash reports and update checks. In builds without crash reporting (including copies you build yourself) this step is called **Updates** and only has the update switches. See [Privacy and Crash Reports](Privacy-and-Crash-Reports). |
-| 7. Ready | Each choice in one list. Click one to go back and change it, then press **Create Mix**. |
+| 7. OBS | If OBS is installed, **Set Up OBS…** creates Rostrum's devices, then shows the same preview as the OBS page. Press **Skip** if you use another recorder. Under **While you stream**: **Follow OBS while it runs** and **Warn me when a stream starts with a problem**, both on. See [OBS Setup](OBS-Setup). |
+| 8. Ready | Each choice in one list. Click one to go back and change it, then press **Create Mix**. |
 
 **Create Mix** adds Rostrum's buses to PipeWire and opens the Mixer. If PipeWire cannot create
 them, the Ready step says why; check that PipeWire and WirePlumber are running and try again.
 
 **Skip Setup** keeps the choices you have made so far, uses the defaults for the rest, and goes
 straight to the Mixer.
+
+If you set Rostrum up with an earlier build, you do not see setup again. Instead, a one-time dialog
+over the Mixer asks about the choices added since (for example "Crash Reports, Updates and OBS").
+Press **Done** when you have picked.
 
 ### Why launch at login?
 
@@ -35,14 +42,47 @@ option needs a system tray, and is unavailable if your desktop does not show one
 
 ## The main window
 
-- The **header** has the scene switcher on the left, and on the right the mic button (it reads
-  **Mic live** or **Mic muted**) and the menu.
+- The **header** has the scene switcher on the left. On the right are the **LIVE** and **REC**
+  badges (only while OBS streams or records; see [OBS Setup](OBS-Setup#while-you-stream)), the mic
+  button (it reads **Mic live** or **Mic muted**) and the menu.
+- The **header menu** has **Save Scene**, **Undo** and **Redo** (named after the last change, for
+  example "Undo Game Volume"), **Manage Scenes…**, **Compact View**, **Settings** and **Quit**.
 - The **sidebar** opens the pages: Mixer, Apps, Scenes, Devices, OBS and Settings.
 - The **status bar** shows your headphones, your mic, and the PipeWire connection
-  (**PipeWire OK** when all is well).
+  (**PipeWire OK** when all is well). Click the headphones or mic to open the Devices page.
 
-Closing the window keeps Rostrum running in the tray, if your desktop has one. Quit from the tray
-menu, from the header menu, with Ctrl+Q, or with **Settings → Quit Rostrum**.
+Quit from the tray menu, from the header menu, with Ctrl+Q, or with **Settings → Quit Rostrum**.
+Your mix keeps playing after Rostrum quits, but apps are no longer moved and hotkeys stop.
+
+For a small window that can stay on top of a game or OBS, use **Compact View**; see
+[Mixer and Buses](Mixer-and-Buses#compact-view).
+
+## Closing, minimizing and the tray
+
+If your desktop shows a system tray, Rostrum puts an icon there. Two switches in
+**Settings → General** decide what the window buttons do:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Hide to tray when closed** | On | Closing the window keeps Rostrum running in the tray, with hotkeys working. Off, closing quits Rostrum. |
+| **Hide to tray when minimized** | Off | Minimizing hides the window from the task bar. Click the tray icon to bring it back. |
+
+Without a tray, both switches are unavailable and closing the window quits Rostrum.
+
+The tray icon shows a slashed-mic badge while the mic is muted. Its tooltip shows the mic state and
+the scene, for example "Mic live · Scene: Live", and adds "Stream muted", "LIVE since 20:04" or
+"REC since 20:10" when they apply.
+
+| On the tray icon | What happens |
+| --- | --- |
+| Left-click | Show or hide the window. |
+| Middle-click | Mute or unmute the mic. |
+| Scroll | Move the Stream master up or down, 2 % per wheel step. |
+| Right-click | The menu: **Show Rostrum** (or **Hide Rostrum**), **Mute Mic**, **Mute Stream**, **Previous Scene**, **Next Scene**, a **Scenes** submenu, **Restart Rostrum** and **Quit**. |
+
+**Restart Rostrum** (also in **Settings → General**) quits and starts Rostrum again, for example
+after you install a new build. Audio keeps flowing meanwhile. Scene changes from the tray follow
+the same rules as the header, including **Confirm before switching scenes**.
 
 ## Buses
 

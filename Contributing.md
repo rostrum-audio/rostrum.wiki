@@ -30,8 +30,22 @@ or email security@getrostrum.dev. See
 Testing on desktops, distributions and hardware beyond Kubuntu with Plasma is especially useful.
 The [manual test plan](https://github.com/rostrum-audio/rostrum/blob/main/docs/manual-tests.md)
 lists the checks that need a real headset, OBS or a reboot. Areas that still need people with the
-hardware include the mic path with OBS, quit and reboot routing with Discord, a real headset unplug,
-and global shortcuts on non-Plasma desktops.
+hardware or a real session:
+
+- the mic path with OBS, and OBS capture;
+- quit and reboot routing with Discord;
+- a real headset unplug;
+- OBS while live: LIVE and REC badges, go-live warnings and scene mapping against a real OBS;
+- push to talk, push to mute, panic mute and the on-screen messages in a real session;
+- global shortcuts on non-Plasma desktops;
+- Keep on Top for Compact View on Plasma Wayland;
+- update checks against the real getrostrum.dev feed.
+
+## Translate Rostrum
+
+Rostrum is in English only for now, and every string is ready for translation. To start a language,
+see [CONTRIBUTING.md, Translating](https://github.com/rostrum-audio/rostrum/blob/main/CONTRIBUTING.md#translating).
+Use the names the app uses for its own concepts (bus, scene, Headphones, Stream) consistently.
 
 ## Send a change
 
@@ -59,6 +73,7 @@ people who are live on stream, such as "quitting or crashing never silences apps
 | [docs/audio.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/audio.md) | How the audio side works, and why |
 | [docs/privacy.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/privacy.md) | Crash reports and updates: what is sent, and when |
 | [docs/manual-tests.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/manual-tests.md) | Manual test plan and smoke test log |
+| [docs/releasing.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/releasing.md) | Cutting a release, the AppImage and the update feed |
 
 ## Code of Conduct
 
