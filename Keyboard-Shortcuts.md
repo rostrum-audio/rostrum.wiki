@@ -29,6 +29,8 @@ page groups every action like this:
 | Mic | **Push to mute** | Hold to mute the mic, for a cough or a sip. Letting go brings it back. |
 | Mic | **Panic mute** | Mutes the mic and everything going to stream at once. Press again to bring both back as they were. |
 | Mic | **Sidetone on or off** | Turns hearing your own mic in the headphones on or off. |
+| Mic | **Studio Voice on or off** | Turns Studio Voice (noise removal and the other mic filters) on or off, for the stream and for apps. See [Studio Voice](Studio-Voice). |
+| Mic | **Check mic** | Records a few seconds of your stream mic and plays them back in your headphones. Press again to stop. |
 | Stream and Headphones | **Mute all playback to stream** | Mutes or unmutes the Stream master. Your headphones are not affected, and your mic stays on stream. |
 | Stream and Headphones | **Mute headphones** | Mutes or unmutes the Headphones master. The stream is not affected. |
 | Stream and Headphones | **Stream volume up** / **Stream volume down** | Raises or lowers the Stream master by 5 %. Repeats while held. |
@@ -64,13 +66,17 @@ panic mute on or off, or switches scenes shows a short message, for example "Mic
 desktop's on-screen display; elsewhere it is a brief notification. Push to talk and push to mute
 show nothing. The same messages appear for changes from the command line or D-Bus.
 
-Turn them off with **Settings → General → Show hotkey changes on screen**.
+Turn them off with **Settings → General → Scenes and mixer → Show hotkey changes on screen**.
 
 ### Changing them
 
 Open **Settings → Hotkeys**. Click a shortcut, then press the new keys. A shortcut needs at least one
 modifier key, such as Ctrl, Alt or Meta. Backspace or the clear button removes a shortcut, and the
-reset button next to it restores the default.
+reset button next to it restores the default. The search box at the top finds an action by name.
+
+If the keys you press already belong to another Rostrum action, the row says "Also used by “…”" and
+nothing changes until you choose **Replace** (the other action loses the shortcut) or **Cancel**
+(both keep what they had).
 
 On KDE Plasma, Rostrum's shortcuts also appear in **System Settings → Keyboard → Shortcuts**, and you can rebind
 them there too.
@@ -80,8 +86,8 @@ may ask you to confirm them. This path has not been tested yet; reports are welc
 
 ### When a shortcut does not work globally
 
-If another app or the desktop already uses a key combination, the Hotkeys row says so, for example
-"Also used by “…”", or explains why the desktop refused it. That shortcut still works while
+If another app or the desktop already uses a key combination, the Hotkeys row says so, or explains
+why the desktop refused it. That shortcut still works while
 Rostrum's window is focused. Pick a different combination to make it global again.
 
 ## In-app keys
@@ -93,7 +99,7 @@ Rostrum's window is focused. Pick a different combination to make it global agai
 | Any page | Ctrl+Z / Ctrl+Shift+Z | Undo / redo a level or bus change in the live scene |
 | Any page | Ctrl+M | Mute or unmute the mic |
 | Any page | Ctrl+Q | Quit |
-| Bus fader | Up / Down (or Right / Left) | Level up or down 1 % |
+| Bus fader (Headphones or Stream) | Up / Down (or Right / Left) | Level up or down 1 %; a linked bus moves both |
 | Bus fader | Page Up / Page Down | Level up or down 10 % |
 | Bus fader | M / S | Mute / solo |
 | Bus fader | 1 / 2 / 3 | Send to Headphones / Stream / Both |
@@ -131,7 +137,7 @@ to the stream only: press F6 until focus reaches the page, Tab to the Game fader
 twice, then M, then 2, then Ctrl+S to save.
 
 Dragging app chips is mouse-only, but each chip has an options button with **Move to** and
-**Unassign**, and every app on the Apps page has an **Assign** or **Move** button.
+**Unassign**, and every app on the Apps page has a bus button to pick its bus.
 
 ## Accessibility
 

@@ -4,14 +4,19 @@ network, apart from talking to OBS's WebSocket server on your own computer. Rost
 for connections from the network; its remote control works over D-Bus, which is local to your
 desktop session.
 
-You choose both during first-time setup and can change them later in **Settings → Privacy** and
-**Settings → Updates**. The full technical description is
+You choose both during first-time setup and can change them later in **Settings → Application →
+Privacy** and **Settings → Application → Updates**. The full technical description is
 [docs/privacy.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/privacy.md).
+
+Your audio never leaves your computer. [Studio Voice](Studio-Voice), noise removal included, runs
+inside PipeWire on your machine, and no audio, level or transcript is stored or sent. **Check Mic**
+keeps its 5-second recording in memory only and never writes it to disk.
 
 ## Does my copy have crash reports?
 
-Only **official builds** can send crash reports. They are built with Rostrum's own crash reporting
-settings, and no official builds have been published yet.
+Only **official builds** can send crash reports: the AppImages on the
+[releases page](https://github.com/rostrum-audio/rostrum/releases), such as Rostrum 0.4.0. They are
+built with Rostrum's own crash reporting settings.
 
 A copy you build yourself from source has **no crash reporting at all**. In that case:
 
@@ -52,15 +57,15 @@ about you and cannot link two reports. No memory contents are captured.
 Rostrum also tells Sentry not to store your IP address as your user address and not to look up a
 location from it. Sentry still sees the IP address every upload comes from, as with any web request.
 
-**See for yourself:** **Settings → Privacy → What a crash report contains** shows a complete example
+**See for yourself:** **Settings → Application → Privacy → What a crash report contains** shows a complete example
 report built from your computer. During setup, the same example is behind
 **See an Example Report**.
 
 ### Where reports are kept
 
 Waiting reports are stored in `~/.local/state/rostrum/crashes/`, readable only by you. At most 10
-are kept, and none older than 30 days. If there are unsent reports, **Settings → Privacy** offers to
-review them.
+are kept, and none older than 30 days. If there are unsent reports, **Settings → Application →
+Privacy** offers to review them.
 
 ## Update checks
 
@@ -71,15 +76,12 @@ review them.
 
 The first check runs 20 seconds after Rostrum starts, then at most once a day while it runs. It is a
 plain request for the release feed, with Rostrum's version in the User-Agent and no cookies.
-**Settings → Updates → Check now** checks straight away, and the switch's description names the
+**Settings → Application → Updates → Check now** checks straight away, and the switch's description names the
 host it asks.
 
 The feed is `https://getrostrum.dev/releases/latest.json`. That address redirects to the
 `latest.json` file attached to the newest release on GitHub, so a check talks to getrostrum.dev and
 then GitHub. AppImage downloads come from GitHub.
-
-> **No release has been published yet.** Until the first one is, the feed has nothing to serve, so
-> checks fail quietly and **Settings → Updates** says "Could not check". Nothing else happens.
 
 What happens when a new version is out depends on how Rostrum was installed:
 
@@ -90,9 +92,9 @@ What happens when a new version is out depends on how Rostrum was installed:
 | AppImage | Downloads the new AppImage, checks it against the release checksum, replaces the file, and offers **Restart Now**. With automatic install off, a banner offers **Install** instead. If Rostrum cannot write to the AppImage's folder, it only tells you. |
 | Flatpak | Rostrum does not check. Flatpak keeps it up to date. |
 
-Only the source build exists today. AppImage builds are planned for each release, and self-update
-applies to them once they are published; see [Installation](Installation). Pre-release versions are
-never offered, and **Skip This Version** hides a version for good.
+Rostrum is published as an AppImage and as source; there is no distribution package or Flatpak
+yet. See [Installation](Installation). Pre-release versions are never offered, and **Skip This
+Version** hides a version for good.
 
 ## OBS
 
@@ -100,9 +102,10 @@ The OBS integration talks to OBS's WebSocket server on `127.0.0.1` only. Rostrum
 password from OBS's own settings on your computer; they are not sent anywhere else. It is used in
 two ways:
 
-- **Set Up OBS** and **Undo OBS Changes**, when you press them. These are the only requests that
-  change OBS.
-- **Follow OBS while it runs** (**Settings → OBS**, on by default). While OBS runs with its
+- **Set Up OBS** and **Undo OBS Changes**, and **Apply Recording Changes** and **Undo Recording
+  Changes** under Recording tracks, when you press them. These are the only requests that change
+  OBS.
+- **Follow OBS while it runs** (**Settings → Integrations → OBS**, on by default). While OBS runs with its
   WebSocket server on, Rostrum stays connected and only reads: whether OBS is streaming or
   recording and for how long, the scene on program, and the scene list. That drives the LIVE and
   REC badges, go-live warnings and scene mapping. Nothing is stored apart from the scene mapping

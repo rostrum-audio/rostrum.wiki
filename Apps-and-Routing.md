@@ -60,15 +60,23 @@ receives apps. If no bus receives a kind, apps of that kind stay unassigned, and
 
 ### Turning it off
 
-Switch off **Assign automatically** at the top of the Apps page, or **Settings → Apps → Assign apps
-automatically**. Every automatically placed app goes back to your default output. Apps placed by a
+Switch off **Assign automatically** at the top of the Apps page, or **Settings → Audio → Apps →
+Assign apps automatically**. Every automatically placed app goes back to your default output. Apps placed by a
 rule do not move.
+
+### Audio tools and services
+
+Audio tools and accessibility services that are not on a bus appear in a collapsed **Audio tools
+and services** section on the Apps page. Expand it to use their controls. They keep their existing
+audio routing, and the search box finds them too. A tool you put on a bus yourself appears with the
+other apps under **Playing now**.
 
 ## Moving apps yourself
 
 - **On the Mixer:** drag an app's chip onto another bus, or use the chip's options button →
   **Move to**.
-- **On the Apps page:** press **Assign** (or **Move**) on the app's row and pick a bus.
+- **On the Apps page:** press the bus button on the app's row (it shows the bus, or
+  **Unassigned**) and pick a bus.
 
 Your own choices always win over automatic placement.
 
@@ -94,7 +102,8 @@ without touching the rest of the bus.
 - Turning Always on keeps the volume and mute you have already set.
 - Rostrum only touches an app's own volume once you set something other than 100 % or mute it, and
   it does not fight a volume or mute you set in another mixer.
-- When Rostrum quits, it unmutes every app it muted, so quitting never leaves an app silent. A saved
+- When Rostrum quits, it unmutes every app it muted, so quitting never leaves an app silent. That
+  includes logging out, `systemctl --user stop` and Ctrl+C in a terminal. A saved
   mute comes back when Rostrum starts. After a crash, an app Rostrum muted stays muted until you
   unmute it in any mixer.
 
@@ -114,7 +123,7 @@ goes back to your default output. Rostrum also stops placing that app automatica
 says "You took it off its bus." Steam games are remembered one by one, so taking one Proton game off
 its bus does not affect others.
 
-To let Rostrum place those apps again, use **Settings → Apps → Forget skipped apps**. Assigning an
+To let Rostrum place those apps again, use **Settings → Audio → Apps → Forget skipped apps**. Assigning an
 app to any bus yourself also removes it from that list.
 
 ## Rules
@@ -145,6 +154,9 @@ scene** into two small PipeWire config files:
 
 These files ask PipeWire to send each app to its bus when the app starts. Things to know:
 
+- **They only move an app's sound, never its mic.** A rule matches the app's playback only, so a
+  voice chat app with a rule still records the mic it was set to.
+
 - **Only the default scene's rules are written**, and only rules, never automatic placements.
 - **New rules reach PulseAudio apps after your next login**, because `pipewire-pulse` reads its file
   when it starts. Until then, Rostrum moves those apps itself once it is running.
@@ -153,7 +165,7 @@ These files ask PipeWire to send each app to its bus when the app starts. Things
   mixer.
 - **Nothing is written to WirePlumber's configuration** (`~/.config/wireplumber/`).
 
-**Settings → Advanced → Write app rules now** writes the files on demand. If your session manager is
+**Settings → Application → Advanced → Write app rules now** writes the files on demand. If your session manager is
 not WirePlumber, Rostrum shows a banner and does not write these files; it still routes apps while it
 is open.
 

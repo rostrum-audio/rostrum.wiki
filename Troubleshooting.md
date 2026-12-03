@@ -30,8 +30,9 @@ Rostrum checks again every few seconds, or press **Retry Now**.
 
 Other messages on this page:
 
-- **PipeWire is too old.** Rostrum needs PipeWire 1.0 or newer with WirePlumber 0.5 or newer.
-  Install the latest packages for your distribution, then log out and back in.
+- **PipeWire is too old.** Rostrum needs PipeWire 1.4 or newer with WirePlumber 0.5 or newer.
+  Install the latest packages for your distribution, then log out and back in. Check your version
+  with `pipewire --version`.
 - **"Rostrum is not allowed to connect to PipeWire."** Run Rostrum as your own user, not with
   `sudo`.
 - **"PipeWire is not answering."** The service may have stopped or crashed. Run the start command
@@ -90,9 +91,50 @@ Work through these in order:
 If you started a stream in OBS with one of these problems, the go-live warning names it; see
 [OBS Setup](OBS-Setup#go-live-warnings).
 
+To hear exactly what the stream gets, press **Check Mic** under **Check Your Mic** on the
+**Studio Voice** or **Devices** page (or in the header's mic popup) and talk for 5 seconds. The
+recording plays back in your headphones and Rostrum says whether the level is good. "Nothing heard"
+means no sound reaches the stream mic: check the steps above and the mic's own mute switch.
+
+## Studio Voice
+
+If Studio Voice cannot run, its page says **Studio Voice is not available** and why:
+
+- **"Studio Voice needs PipeWire's spa-node-factory module, which is not loaded."** Your PipeWire
+  configuration removed a module that PipeWire loads by default. Restore your distribution's
+  `pipewire.conf`.
+- **"The Studio Voice plugin (…) is not installed."** Rostrum was built with Studio Voice but the
+  plugin file is missing. If you built Rostrum yourself, run `cmake --install` again. With the
+  AppImage, download it again; if that does not help,
+  [report it](https://github.com/rostrum-audio/rostrum/issues/new/choose).
+- **"This build of Rostrum has no Studio Voice."** The copy you run was built without it.
+
+Other problems:
+
+- **"Your mic is used without filters."** PipeWire could not start the filters. Your mic still
+  works, unfiltered. The log says why (look for `mic filter`). Turn the switch off and on to try
+  again.
+- **"Studio Voice turned off"** (a notification). PipeWire stopped twice right after Studio Voice
+  started, so Rostrum turned it off to keep your audio working. Please
+  [report it](https://github.com/rostrum-audio/rostrum/issues/new/choose) with your log file.
+- **An app hears your plain mic.** Open **Studio Voice** and look at the **Apps** list while the
+  app records. Audio tools and recorders keep the plain mic unless you turn them on there. An app
+  where you picked a mic in its own settings keeps that mic; pick **Rostrum Filtered Mic** there,
+  or the default device.
+- **Noise removal does nothing.** It needs PipeWire to run at 48 kHz, the usual rate. Check with
+  `pw-metadata -n settings 0 clock.rate`.
+- **Your voice sounds squashed or pumping.** Try the **Natural** sound, or lower the compressor's
+  **Ratio** under **Advanced**. If the mic gain is above 100 %, turn it down and raise the compressor's **Makeup gain**
+  instead.
+- **Your voice is doubled on stream.** OBS records **Rostrum Filtered Mic** as well as
+  **Rostrum Mic**. See
+  [OBS does not record Rostrum, or audio is doubled](#obs-does-not-record-rostrum-or-audio-is-doubled).
+
+See [Studio Voice](Studio-Voice).
+
 ## Ducking does not turn the music down
 
-- Check that **Settings → Ducking → Turn music down while someone speaks** is on, and that the bus
+- Check that **Settings → Audio → Ducking → Turn music down while someone speaks** is on, and that the bus
   you expect is ticked under **Turn down**.
 - With **When** set to **You speak (mic)**, Rostrum only listens while your mic can be heard on
   stream. If the mic is muted, unplugged, or its destination leaves out Stream, nothing is ducked.
@@ -114,6 +156,29 @@ indicator stays lit whenever the mic is live, even with Rostrum in the tray. Tur
 - Check the app's bus: muted, at zero, dimmed by solo, or sent only to the mix you are not
   listening to.
 
+## An app is on a bus but its meter does not move, and Mute does nothing
+
+Another program moved the app's audio somewhere else, so it never reaches the bus. The app's chip
+on the mixer gets an orange outline and a warning icon, and its tooltip and the **Apps** page say
+where it really plays, for example "Another program moved it to Easy Effects Sink".
+
+The usual cause is **Easy Effects** with **Process all output streams** on, its default. It moves
+every new app to its own sink. Rostrum takes such moves back by itself in the first seconds after
+an app starts, so this happens when you or Easy Effects move the app later, or Easy Effects keeps
+moving it.
+
+- Press **Move Back** on the Apps page, or right-click the chip → **Move Back to This Bus**.
+- To stop it for good, turn off **Process all output streams** in Easy Effects' settings, or add
+  the app to Easy Effects' excluded apps.
+- To keep Easy Effects on what you hear, choose **Easy Effects Sink** as Headphones on the
+  **Devices** page. Your whole headphone mix then goes through Easy Effects, and apps stay on
+  their buses.
+
+With **Process all input streams** on, Easy Effects also moves apps that record your mic to Easy
+Effects Source. With Studio Voice on, Rostrum moves them to the filtered mic as they start; the
+**Apps** list on the **Studio Voice** page says "Easy Effects moved it to Easy Effects Source" for an
+app that was moved later.
+
 ## An app is not on the right bus
 
 Open the **Apps** page. Each app row says where the app is and why. Find the line under the app's
@@ -121,8 +186,8 @@ name:
 
 | What the row says | What to do |
 | --- | --- |
-| "… Automatic assignment is off." | Turn on **Assign automatically**, or assign the app yourself. |
-| "… You took it off its bus." | Assign it again, or use **Settings → Apps → Forget skipped apps**. |
+| "… Automatic assignment is off." | Turn on **Settings → Audio → Apps → Assign apps automatically**, or assign the app yourself. |
+| "… You took it off its bus." | Assign it again, or use **Settings → Audio → Apps → Forget skipped apps**. |
 | "… No bus receives … yet." | Right-click a bus strip → **Receives Automatically** and choose that kind. |
 | "Chose its own output in its settings, so Rostrum leaves it there" | The app sends audio to a device other than your headphones or default output. Set it back to the default in the app's own audio settings, or assign it yourself. |
 | "Audio tools, OBS and screen readers are never assigned automatically" | This is intended. Assign it yourself if you really want it on a bus. |
@@ -176,7 +241,7 @@ in OBS.
 
 ## No LIVE badge, go-live warning or OBS scene following
 
-- **Settings → OBS → Follow OBS while it runs** must be on. With it off, Rostrum only talks to OBS
+- **Settings → Integrations → OBS → Follow OBS while it runs** must be on. With it off, Rostrum only talks to OBS
   while the OBS page is open.
 - OBS's WebSocket server must be on (**Tools ▸ WebSocket Server Settings** in OBS). Rostrum only
   connects while OBS runs with its server turned on, and checks about every 5 seconds.
@@ -191,8 +256,9 @@ See [OBS Setup](OBS-Setup#while-you-stream).
 ## Global shortcuts do not work
 
 - Rostrum must be running. It can run hidden in the tray.
-- Open **Settings → Hotkeys**. A row that says "Also used by “…”" or another warning conflicts with
-  something else. That shortcut still works inside Rostrum's window. Pick another combination.
+- Open **Settings → Hotkeys**. A row that says "The desktop already uses this shortcut" or "The
+  desktop refused this shortcut" is not global. That shortcut still works inside Rostrum's window.
+  Pick another combination.
 - Most actions, including push to talk, push to mute and panic mute, have no shortcut until you set
   one.
 - On desktops other than Plasma, the desktop may need to confirm the shortcuts first.
@@ -207,13 +273,13 @@ See [Keyboard Shortcuts](Keyboard-Shortcuts).
 
 ## Closing the window quits Rostrum
 
-Check **Settings → General → Hide to tray when closed**. Rostrum also hides to the tray only when
+Check **Settings → General → Startup → Hide to tray when closed**. Rostrum also hides to the tray only when
 your desktop has a system tray. Without one, closing the window quits. Your mix keeps playing, but
 apps are no longer moved and hotkeys stop.
 
 ## Minimizing does not hide Rostrum to the tray
 
-- **Settings → General → Hide to tray when minimized** is off by default. Turn it on (it needs a
+- **Settings → General → Startup → Hide to tray when minimized** is off by default. Turn it on (it needs a
   system tray).
 - On Wayland, the desktop does not tell apps that they were minimized. Rostrum treats "the active
   window stopped being shown" as a minimize. If Rostrum's window was not the active window, for
@@ -223,21 +289,25 @@ apps are no longer moved and hotkeys stop.
 
 ## The command line exits with status 2
 
-`rostrum --…` could not reach the running copy of Rostrum over D-Bus. Check that you run it as the
-same user, in the same desktop session. Status 1 means Rostrum refused the request (for example an
+`rostrum --…` could not reach Rostrum over D-Bus. With `--no-start`, that also happens when
+Rostrum is not running. Check that you run it as the same user, in the same desktop session. Status 1 means Rostrum refused the request (for example an
 unknown scene name), and the reason is printed. See
 [Command Line and D-Bus](Command-Line-and-D-Bus).
 
-## Settings → Updates says "Could not check"
+## Settings → Application → Updates says "Could not check"
 
-No Rostrum release has been published yet, so the update feed has nothing to serve and the check
-fails quietly. This is expected for now and does no harm. To stop checking, turn off
-**Check for updates**. See [Privacy and Crash Reports](Privacy-and-Crash-Reports#update-checks).
+Rostrum could not reach the update feed, for example while you are offline. The reason follows the
+message. It does no harm: Rostrum checks again about once a day, or press **Check now**. To stop
+checking, turn off **Check for updates**. See
+[Privacy and Crash Reports](Privacy-and-Crash-Reports#update-checks).
+
+Only the AppImage installs updates. A copy you built yourself can check, and you update it from
+source; see [Installation](Installation#update).
 
 ## Other apps show an old bus name
 
-The name other programs see is fixed when the device is created. Use **Settings → Advanced →
-Rebuild virtual devices**. Audio through Rostrum stops for a moment, and OBS reconnects on its own.
+The name other programs see is fixed when the device is created. Use **Settings → Application →
+Advanced → Rebuild virtual devices**. Audio through Rostrum stops for a moment, and OBS reconnects on its own.
 
 ## The log file
 
@@ -247,7 +317,8 @@ Rostrum writes a log to:
 ~/.local/state/rostrum/rostrum.log
 ```
 
-(If you set `XDG_STATE_HOME`, it is under that folder instead.) **Settings → About → Log file**
+(If you set `XDG_STATE_HOME`, it is under that folder instead.) **Settings → Application → About →
+Log file**
 shows the exact path. If Rostrum crashes, a backtrace is added to the end of the log. Each automatic
 placement is logged too, which helps when an app lands on the wrong bus.
 
@@ -255,10 +326,11 @@ placement is logged too, which helps when an app lands on the wrong bus.
 
 To start over with first-time setup:
 
-1. If you want to keep your setup, use **Settings → Advanced → Back Up Settings…** first, or keep
+1. If you want to keep your setup, use **Settings → Application → Advanced → Back Up Settings…**
+   first, or keep
    a copy of the folder in step 3. You can bring a backup back later with **Restore…**; see
    [Files and Folders](Files-and-Folders#back-up-and-restore).
-2. Quit Rostrum (tray → **Quit**, or **Settings → Quit Rostrum**).
+2. Quit Rostrum (tray → **Quit**, or **Settings → General → Session → Quit Rostrum**).
 3. Move the settings folder aside instead of deleting it:
 
    ```sh
@@ -276,8 +348,8 @@ audio keeps playing throughout. Two things live outside that folder and are not 
 - The autostart entry, if **Launch at login** was on. Rostrum treats that file as the setting, so
   launch at login stays on until you turn it off in Settings or remove the file.
 
-To recreate only the virtual devices, without touching settings, use **Settings → Advanced →
-Rebuild virtual devices**. To remove Rostrum's devices from PipeWire entirely, quit Rostrum and run:
+To recreate only the virtual devices, without touching settings, use **Settings → Application →
+Advanced → Rebuild virtual devices**. To remove Rostrum's devices from PipeWire entirely, quit Rostrum and run:
 
 ```sh
 systemctl --user restart pipewire pipewire-pulse wireplumber
@@ -288,5 +360,5 @@ systemctl --user restart pipewire pipewire-pulse wireplumber
 Use the [issue forms](https://github.com/rostrum-audio/rostrum/issues/new/choose): **Bug report**,
 **Audio routing** (a bus, app rule, headset or OBS capture did the wrong thing), **Accessibility
 barrier** or **Feature request**. Include your distribution, desktop, the Rostrum version
-(**Settings → About**), and the relevant part of the log. Security problems go to
+(**Settings → Application → About**), and the relevant part of the log. Security problems go to
 security@getrostrum.dev, not a public issue.

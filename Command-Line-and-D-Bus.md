@@ -2,6 +2,9 @@ The `rostrum` command can drive the copy of Rostrum that is already running. Use
 Deck buttons, KDE Connect commands, or your own scripts. The same controls are on the session
 D-Bus for programs that prefer it.
 
+With the AppImage there is no `rostrum` command: run the AppImage file with the same options, for
+example `~/Applications/Rostrum-0.4.0-x86_64.AppImage --no-start --toggle-mic`.
+
 Nothing listens on the network. D-Bus is local to your desktop session, so only programs running
 as you, on this computer, can use these controls.
 
@@ -16,8 +19,9 @@ when Rostrum is not running instead of starting it.
 - **Stream Deck** (with a Linux Stream Deck app that can run commands): give each button one
   command, such as `rostrum --no-start --action panic_mute` or
   `rostrum --no-start --set-volume music=40%`.
-- **OpenDeck:** use Rostrum's own plugin instead. Its keys show when the mic is muted, which scene
-  is live and where each bus is. See the
+- **OpenDeck:** use Rostrum's own plugin instead (**Settings → Integrations → OpenDeck →
+  Install**). With Rostrum 0.4.0 it has four actions, Toggle mic, Panic mute, Switch scene and
+  Toggle bus mute, and the mic and bus keys show whether they are muted. See the
   [README](https://github.com/rostrum-audio/rostrum#opendeck).
 
 ## Everything else

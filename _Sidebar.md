@@ -9,6 +9,7 @@
 
 - [Mixer and Buses](Mixer-and-Buses)
 - [Apps and Routing](Apps-and-Routing)
+- [Studio Voice](Studio-Voice)
 - [Scenes and Presets](Scenes-and-Presets)
 - [OBS Setup](OBS-Setup)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)

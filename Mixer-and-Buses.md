@@ -1,15 +1,15 @@
 The Mixer is Rostrum's main page. This page explains every control on it, plus auto-ducking,
 undo, Compact View and the Devices page.
 
-![The Mixer: Headphones and Stream masters, then six buses with faders, mute, solo, destinations and the apps on each bus](https://raw.githubusercontent.com/rostrum-audio/rostrum/main/docs/screenshots/mixer.png)
+![The Mixer: Headphones and Stream masters, then six buses with Headphones and Stream faders (linked), mute, solo, destinations and the apps on each bus, and FX for Studio Voice](https://raw.githubusercontent.com/rostrum-audio/rostrum/main/docs/screenshots/mixer.png)
 
 ## Masters
 
 The two faders across the top set the overall level of each mix:
 
 - **Headphones**, "What you hear".
-- **Stream**, "What your audience hears". This is the level of **Rostrum Stream Mix**, the device
-  OBS records.
+- **Stream**, "What viewers hear". This is the level of **Rostrum Stream Mix**, the device OBS
+  records.
 
 Each master has its own mute button. Double-click a master fader to reset it to 0 dB. A master
 multiplies every bus sent to it, so lowering **Stream** lowers everything on stream without
@@ -25,27 +25,40 @@ Each playback bus has a strip with:
 | --- | --- |
 | Name | Click it to rename the bus. |
 | Status line | "Muted", "Dimmed by solo", "Solo" or "Ducked"; otherwise what the bus receives automatically, for example "Auto: music". |
-| Fader and meter | The bus level. Double-click the fader to reset it to 0 dB. The meter turns amber from −12 dB and red from −6 dB. |
-| Balance | The small slider under the fader. See [Balance](#balance). |
+| Headphones and Stream faders | The bus level in each mix, with a meter. See [Two levels per bus](#two-levels-per-bus). The meter turns amber from −12 dB and red from −6 dB. |
+| Balance | The small slider under the faders. See [Balance](#balance). |
 | **M** | Mute. A muted strip says "Muted". |
 | **S** | Solo. Every other playback strip is silenced and says "Dimmed by solo". |
+| **Include in Twitch VOD** | Whether the bus is in the saved Twitch VOD as well as the live stream. See [OBS Setup](OBS-Setup#include-in-twitch-vod). |
 | Destination | Three buttons: Headphones, Stream, Both. The caption below reads "Headphones only", "Stream only" or "Headphones + Stream". |
 | App chips | The apps currently on the bus. See [below](#app-chips). |
 
 Solo is a live monitoring aid. It is never saved in a scene, and nothing is soloed after a restart.
 
+### Two levels per bus
+
+Each playback bus has a **Headphones** level and a **Stream** level. They start linked, so moving
+one moves the other by the same amount, and existing scenes sound the same as before. Press
+**Unlink** to set them apart: Game quiet in your ears and full on stream, or the other way around.
+**Link Headphones and Stream** joins them again.
+
+A fader for a mix the bus does not reach is greyed out: the Stream fader of a Headphones-only bus,
+for example. Headphones Only removes the bus's Stream Mix sends; Stream Only removes its headphone
+sends.
+
 ### Fader levels
 
 Fader positions follow a perceptual curve, like pavucontrol: the top of the fader is 0 dB (unity),
-and the middle of the fader is about −18 dB. Turn on **Settings → Mixer → Show dB readouts** to
-print the level under every fader; with it off, the level shows on hover or focus.
+and the middle of the fader is about −18 dB. Double-click a fader to reset it to 0 dB. Turn on
+**Settings → Audio → Mixer → Show dB readouts** to print the level under every fader; with it off,
+the level shows on hover or focus.
 
-If scrolling the window moves faders by accident, turn off **Settings → General → Scroll to adjust
-faders**.
+If scrolling the window moves faders by accident, turn off **Settings → General → Scenes and mixer →
+Scroll to adjust faders**.
 
 ### Balance
 
-Each playback bus has a balance slider under its fader. Drag it left or right; its tooltip shows
+Each playback bus has a balance slider under its faders. Drag it left or right; its tooltip shows
 the setting, for example "Balance: Left 40%". To centre it, double-click the slider or choose
 **Centre Balance** from the strip's right-click menu.
 
@@ -58,18 +71,37 @@ saved in the scene, like a fader level. The Mic strip has no balance.
 The Mic strip is always first, and it works a little differently:
 
 - Its fader is **Gain**, from 0 to 150 %. 100 % (0 dB) leaves your mic as it is. Double-click it to
-  go back to 100 %.
+  go back to 100 %. The mic has this one level, not a Headphones and a Stream level.
 - It has **M** but no solo and no balance, and apps cannot be dropped on it.
+- **FX** turns [Studio Voice](Studio-Voice) on or off. Right-click it to set Studio Voice up.
 - Its destination decides where your voice goes. **Stream** (the default) sends it to OBS through
   **Rostrum Mic**. **Headphones** alone takes your voice off stream and only lets you hear yourself.
   **Both** does both.
 - **Sidetone** (hearing yourself) is behind the expander at the bottom of the strip. Turn it **On**
-  and raise its volume, which starts at zero. Turning sidetone on adds Headphones to the mic's
-  destination; turning it off sets the destination back to Stream.
+  and set its volume; turned on at zero, it starts at 50 % so you hear it. Sidetone is the
+  Headphones half of the mic's destination: turning it on adds Headphones, and turning it off sets
+  the destination back to Stream.
 
 The mic button in the header does the same things from any page. Click it to mute or unmute.
-Right-click it (or press the Menu key) for **Gain**, **Sidetone (hear yourself)**, its volume, and
-**Choose Mic…**. Double-click the gain slider there to reset it to 100 %.
+Right-click it (or press the Menu key) for **Gain**, **Sidetone (hear yourself)**, its volume,
+**Check Mic** and **Choose Mic…**. Double-click the gain slider there to reset it to 100 %.
+
+### Checking how you sound
+
+**Check Mic** records 5 seconds of what your stream mic sends, after gain and Studio Voice, and
+plays it back once in your headphones. Viewers do not hear the playback. Rostrum then says **Good
+level**, **Too quiet**, **Too loud** or **Nothing heard**, judged by your loudest moment. It checks
+the mic path before OBS, not what your audience finally hears. The full version, with a progress
+bar and advice, is under **Check Your Mic** on the **Studio Voice** and **Devices** pages, next to
+**Hear yourself live** (sidetone). A hotkey can run it too (**Check mic** in Settings → Hotkeys);
+with the window hidden, the start and the verdict show on screen.
+
+### When an app's meter does not move
+
+If an app's chip has an orange outline and a warning icon, another program (usually Easy Effects)
+moved the app's audio away from the bus, so the bus meter, faders and mute do not reach it.
+Right-click the chip → **Move Back to This Bus**. See
+[Troubleshooting](Troubleshooting#an-app-is-on-a-bus-but-its-meter-does-not-move-and-mute-does-nothing).
 
 The header button reads **Mic live**, **Mic muted**, **No mic** (no microphone found, or your
 chosen mic is unplugged) or **Mic offline** (PipeWire is not reachable). The tray icon shows a
@@ -96,7 +128,7 @@ volume or mute it without touching the rest of its bus, use the Apps page. See
 
 - **Add a bus** with the **+** button (Add Bus) after the last strip. A scene can have at most 12
   buses, including Mic.
-- **Right-click a strip** (or focus its fader or balance slider and press the Menu key) for the
+- **Right-click a strip** (or focus a fader or the balance slider and press the Menu key) for the
   items below. On the Mic strip only Rename and Color can be used.
   - **Rename** (F2 on a focused fader does the same).
   - **Color…**
@@ -104,15 +136,16 @@ volume or mute it without touching the rest of its bus, use the Apps page. See
     or Nothing. Each kind of app goes to at most one bus. The strip shows what it receives, for
     example "Auto: music".
   - **Centre Balance**: unavailable when the balance is already centred.
+  - **Include in Twitch VOD**, the same as the checkbox on the strip.
   - **Duplicate**
   - **Remove…**: asks first. Apps on the removed bus go back to your default output.
 
 Bus names, colors, added and removed buses are saved to the current scene right away.
 
 > **Renamed a bus but other apps still show the old name?** The name other programs see is fixed
-> when the device is created. **Settings → Advanced → Rebuild virtual devices** recreates the
-> devices with the new names. Audio through Rostrum stops for a moment, and OBS reconnects on its
-> own.
+> when the device is created. **Settings → Application → Advanced → Rebuild virtual devices**
+> recreates the devices with the new names. Audio through Rostrum stops for a moment, and OBS
+> reconnects on its own.
 
 ## Undo and redo
 
@@ -133,19 +166,20 @@ undoes the typing instead.
 ## Auto-ducking
 
 Auto-ducking turns chosen buses down while someone speaks, and brings them back when they stop.
-It is off by default. Turn it on in **Settings → Ducking → Turn music down while someone speaks**.
+It is off by default. Turn it on in **Settings → Audio → Ducking → Turn music down while someone
+speaks**.
 
 | Setting | Choices | Default |
 | --- | --- | --- |
 | **When** | **You speak (mic)**, **Someone speaks in voice chat**, **Either** | You speak (mic) |
 | **Turn down** | A checkbox for each playback bus | Music |
 | **By** | −6, −9, −12, −18 or −24 dB | −12 dB |
-| **Turn down over** | 20 to 500 ms | 100 ms |
-| **Come back over** | 250 to 3000 ms | 800 ms |
+| **Turn down over** | 20, 50, 100, 250 or 500 ms | 100 ms |
+| **Come back over** | 250, 500, 800, 1500 or 3000 ms | 800 ms |
 
 Things to know:
 
-- A ducked strip says "Ducked". Its fader does not move, and you can still move it while ducked.
+- A ducked strip says "Ducked". Its faders do not move, and you can still move them while ducked.
 - Ducking is not saved in scenes and never marks a scene as changed.
 - With the mic as the trigger, Rostrum only listens while your mic can be heard on stream: not
   muted, with a destination that includes Stream, and not unplugged.
@@ -172,15 +206,16 @@ its scene menu, or **Full View**, opens the full window again.
 
 ## The Devices page
 
-The **Devices** page is where you pick your headphones and mic after setup. Clicking the headphones
-or mic in the status bar opens it too.
+The **Devices** page is where you pick your headphones and mic after setup.
 
 - **Headphones**: where you hear the mix. Press **Test** next to a device to play a short chime on
-  it. **System default** follows the default device in your desktop's sound settings.
+  it: left, right, then both. **System default** follows the default device in your desktop's
+  sound settings.
 - **Mono headphones** (off by default): both ears hear the whole mix, for one earbud or hearing on
   one side. Only your headphones change; the stream stays stereo. It is not part of any scene.
 - **Mic**: speak and watch the meters to find the right one.
 - **Use another mic while mine is unplugged** (off by default): see below.
+- **Check Your Mic**: see [Checking how you sound](#checking-how-you-sound).
 - **Advanced nodes** lists the virtual devices Rostrum created, with a **Copy name** button for
   each, for use in other apps.
 
@@ -194,7 +229,7 @@ switch to another mic, so a webcam or laptop mic never goes live on stream by su
 
 - A banner: "Mic disconnected. Your stream mic is silent until it comes back.", with
   **Choose Mic**.
-- **No mic** on the header button, and the mic marked as unplugged in the status bar.
+- **No mic** on the header button, and the mic marked as disconnected in the status bar.
 - One desktop notification: "Mic disconnected, stream mic silent."
 
 When the mic comes back, Rostrum uses it again with the scene's mute and gain. Your choice of mic is
@@ -211,8 +246,8 @@ default output until they come back. See
 ## Meters and performance
 
 Meters run only while the page that shows them is visible and the window is open. **Settings →
-Mixer → Meter speed → Low (uses less power)** halves the update rate. While a mic meter is on
-screen, Plasma's microphone indicator shows that Rostrum is listening. Auto-ducking runs its own
+Audio → Mixer → Meter speed → Low (uses less power)** halves the update rate. While a mic meter is
+on screen, Plasma's microphone indicator shows that Rostrum is listening. Auto-ducking runs its own
 meters whenever it is on, whatever is on screen.
 
 For how the buses are built in PipeWire, see

@@ -5,23 +5,23 @@ destination at once, so you can go from gameplay to a break to a chat segment wi
 
 | Saved in a scene | Not saved in a scene |
 | --- | --- |
-| Bus faders, mutes, balance and destinations | Solo (it is a live monitoring aid only) |
+| Each bus's Headphones and Stream levels and whether they are linked, mutes, balance, destinations and **Include in Twitch VOD** | Solo (it is a live monitoring aid only) |
 | Headphones and Stream master levels and mutes | Push to talk, push to mute and panic mute |
 | Mic gain, mute and sidetone level | Auto-ducking and the scene fade setting |
 | The bus list: names, colors, what each bus receives | Your headphones and mic choice, and Mono headphones (those are on the Devices page) |
-| App rules, with each app's volume and mute | Global settings and shortcuts |
+| App rules, with each app's volume and mute | Global settings and shortcuts, and Studio Voice |
 
 Rostrum starts with one scene, **Live**.
 
 ## Saving: automatic or manual
 
-**Settings → General → Save scene changes automatically** is on by default.
+**Settings → General → Scenes and mixer → Save scene changes automatically** is on by default.
 
 - **On:** fader, mute, balance and destination changes save to the live scene about a second after
   you make them, and also before a scene switch and when Rostrum quits. You never need to press
   Save.
 - **Off:** level changes stay unsaved until you press Save. The scene switcher in the header shows
-  a dot when faders have moved since the last save, and the Scenes page marks the scene "Live,
+  a dot when faders have moved since the last save, and the Scenes page marks the scene "Active,
   unsaved fader moves". Switching to another scene throws those moves away. Turn on
   **Confirm before switching scenes** to be asked first; the dialog offers **Save and Switch**,
   **Switch** and **Cancel**. Switches from OBS, the command line and D-Bus never ask.
@@ -52,7 +52,7 @@ shortcuts) does, so browsing scenes during a stream is safe. Loading another sce
 ### Scene fades
 
 By default a scene switch changes every level at once. To make levels glide instead, pick a length
-in **Settings → General → Scene fade**: **Off (switch at once)**, **150 ms**, **300 ms**,
+in **Settings → General → Scenes and mixer → Scene fade**: **Off (switch at once)**, **150 ms**, **300 ms**,
 **600 ms** or **1 second**.
 
 - Only bus and master levels fade. The mic always switches at once, so a scene that mutes your mic
@@ -66,8 +66,7 @@ in **Settings → General → Scene fade**: **Off (switch at once)**, **150 ms**
 ## The Scenes page
 
 The list shows each scene with a short summary, for example "6 buses, Music → Stream, mic muted,
-2 app rules". The live scene is marked **Live**, and the default scene is marked **Default** with a
-star. The first eight scenes have a number badge: the hotkey slot they load with (see
+2 app rules". The live scene is marked **Active**, and the default scene is marked **Default**. The first eight scenes have a number badge: the hotkey slot they load with (see
 [Scene order](#scene-order)).
 
 | Button | What it does |
@@ -133,7 +132,8 @@ Levels are approximate dB.
 | Podcast | Both, muted | Both, 0 dB | Stream, −18 dB, muted | Both, −6 dB, muted | Headphones, −6 dB | Live |
 | Be Right Back | Both, muted | Headphones, −4 dB | Both, −6 dB | Both, −6 dB | Headphones, −6 dB | Muted |
 
-In every preset, both masters go to 0 dB and are unmuted, and the mic keeps its gain. Creating a
+In every preset, both masters go to 0 dB and are unmuted, and the mic keeps its gain. Each bus gets
+the same Headphones and Stream level, linked, and every bus except Music is in the Twitch VOD. Creating a
 scene from a preset does not change the live mix; load the new scene when you want it.
 
 ## Import and export
@@ -144,7 +144,8 @@ scene from a preset does not change the live mix; load the new scene when you wa
   imported scene gets a number added, for example "Live 2".
 
 Scenes are stored one per file in `~/.config/rostrum/scenes/`. To back up your scenes together
-with your settings and hotkeys in one file, use **Settings → Advanced → Back Up Settings…**. See
+with your settings and hotkeys in one file, use **Settings → Application → Advanced → Back Up
+Settings…**. See
 [Files and Folders](Files-and-Folders#back-up-and-restore).
 
 ## More detail

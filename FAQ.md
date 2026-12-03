@@ -15,27 +15,43 @@ Reports from other desktops are welcome.
 
 ### Do I need PulseAudio?
 
-No. Rostrum needs PipeWire 1.0 or newer with WirePlumber 0.5 or newer. Apps that use PulseAudio
+No. Rostrum needs PipeWire 1.4 or newer with WirePlumber 0.5 or newer. Apps that use PulseAudio
 still work through PipeWire's PulseAudio service (`pipewire-pulse`). See
 [Installation](Installation#requirements).
 
 ### Is there a package, Flatpak or AppImage?
 
-Not yet. Rostrum is built from source for now. The current version is 0.1.0. The release workflow
-is ready to build an x86_64 AppImage for each release, which will update itself, but none has been
-published yet. See [Installation](Installation).
+There is an AppImage. The current version is 0.4.0, published as an x86_64 AppImage that updates
+itself. It needs glibc 2.43 or newer. There is no distribution package or Flatpak yet; on other
+systems, build from source. See [Installation](Installation).
 
 ### Does Rostrum replace OBS's audio filters?
 
-No. Rostrum mixes and routes: faders, mute, solo, destinations, mic gain and sidetone. It has no
-noise suppression, compressor or other effects. Keep your filters in OBS on the source that records
-**Rostrum Mic**. When **Set Up OBS** switches your existing mic source to Rostrum Mic, the source
-keeps its filters, tracks and scenes. See [OBS Setup](OBS-Setup).
+It can, for your voice. Rostrum has optional [Studio Voice](Studio-Voice): a rumble filter, noise
+removal, a noise gate, tone EQ, a de-esser, a compressor and a limiter. Unlike OBS filters, it also
+cleans up the mic that Discord and other apps hear. With it on, OBS filters on **Rostrum Mic** are
+no longer needed; two noise removers in a row rarely sound better than one.
+
+You can also keep using OBS filters instead. When **Set Up OBS** switches your existing mic source
+to Rostrum Mic, the source keeps its filters, tracks and scenes. See [OBS Setup](OBS-Setup).
+Rostrum has no effects for the other buses.
 
 ### Do I need OBS?
 
 No. Any app that can record an audio device can record **Rostrum Mic** and
 **Rostrum Stream Mix**. The OBS page just makes OBS setup one click.
+
+### Can Game be quieter in my headphones than on stream?
+
+Yes. Each playback bus has a **Headphones** level and a **Stream** level. They start linked, so one
+fader moves both; unlink them to set each on its own. See
+[Mixer and Buses](Mixer-and-Buses#two-levels-per-bus).
+
+### Can I keep music out of my Twitch VOD?
+
+Yes, that is the default. Untick **Include in Twitch VOD** on a bus to keep it off the saved VOD
+while viewers still hear it live; Music starts unticked. **Set Up OBS** adds the VOD track in OBS.
+See [OBS Setup](OBS-Setup#include-in-twitch-vod).
 
 ### Does Rostrum change my WirePlumber configuration?
 
@@ -53,7 +69,9 @@ Plus the autostart entry while Launch at login is on, and OBS's scene collection
 
 No. Rostrum reads your desktop's default devices but does not change them, and its own devices are
 set up so that WirePlumber should not pick one as the system default. Rostrum only sends its
-headphone mix to the headphones you chose, and takes your voice from the mic you chose.
+headphone mix to the headphones you chose, and takes your voice from the mic you chose. With
+[Studio Voice](Studio-Voice) on, apps are moved onto **Rostrum Filtered Mic** one by one; your
+default input still stays the same.
 
 ### What happens if Rostrum quits or crashes?
 
@@ -63,7 +81,8 @@ the tray stop. If Rostrum's buses are removed (for example after restarting Pipe
 to your default output.
 
 When Rostrum quits normally, it puts a ducked bus back to its scene level and unmutes every app it
-muted. After a crash it cannot: a ducked bus stays down (by at most 24 dB) until Rostrum starts
+muted. Logging out, `systemctl --user stop` and Ctrl+C in a terminal count as a normal quit. After a
+crash it cannot: a ducked bus stays down (by at most 24 dB) until Rostrum starts
 again, and an app Rostrum muted stays muted until you unmute it on the Apps page or in any other
 mixer.
 
@@ -112,7 +131,8 @@ There is also **Push to mute** and **Panic mute**. None has a shortcut until you
 ### Can I control Rostrum from a Stream Deck or a script?
 
 Yes. The `rostrum` command and the D-Bus interface can mute the mic, switch scenes, set levels and
-trigger any hotkey action, for example `rostrum --scene "Just Chatting"`. See
+trigger any hotkey action, for example `rostrum --scene "Just Chatting"`. For OpenDeck, Rostrum
+includes its own plugin: **Settings → Integrations → OpenDeck → Install**. See
 [Command Line and D-Bus](Command-Line-and-D-Bus).
 
 ### Does Rostrum open a network port?

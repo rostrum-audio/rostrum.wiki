@@ -14,8 +14,8 @@ Search existing issues first.
 | Accessibility barrier | Something is hard or impossible to use with a screen reader, keyboard, zoom or other assistive technology. |
 | Feature request | You want Rostrum to do something, or do it differently. |
 
-Helpful details: your distribution and desktop, the Rostrum version (**Settings → About**), what
-you expected, what happened, and the relevant part of the
+Helpful details: your distribution and desktop, the Rostrum version (**Settings → Application →
+About**), how you installed it (AppImage or from source), what you expected, what happened, and the relevant part of the
 [log file](Troubleshooting#the-log-file).
 
 ## Security problems
@@ -71,6 +71,8 @@ people who are live on stream, such as "quitting or crashing never silences apps
 | [SECURITY.md](https://github.com/rostrum-audio/rostrum/blob/main/SECURITY.md) | Reporting vulnerabilities, scope |
 | [ACCESSIBILITY.md](https://github.com/rostrum-audio/rostrum/blob/main/ACCESSIBILITY.md) | Keyboard and screen reader support, known limitations |
 | [docs/audio.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/audio.md) | How the audio side works, and why |
+| [docs/api.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/api.md) | The `rostrum` command and the D-Bus interface: every option, method and error |
+| [docs/stream-readiness.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/stream-readiness.md) | What the stream readiness check looks at, and its limits |
 | [docs/privacy.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/privacy.md) | Crash reports and updates: what is sent, and when |
 | [docs/manual-tests.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/manual-tests.md) | Manual test plan and smoke test log |
 | [docs/releasing.md](https://github.com/rostrum-audio/rostrum/blob/main/docs/releasing.md) | Cutting a release, the AppImage and the update feed |
