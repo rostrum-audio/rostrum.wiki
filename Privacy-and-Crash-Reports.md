@@ -15,7 +15,7 @@ keeps its 5-second recording in memory only and never writes it to disk.
 ## Does my copy have crash reports?
 
 Only **official builds** can send crash reports: the AppImages on the
-[releases page](https://github.com/rostrum-audio/rostrum/releases), such as Rostrum 0.4.0. They are
+[releases page](https://github.com/rostrum-audio/rostrum/releases), such as Rostrum 0.5.0. They are
 built with Rostrum's own crash reporting settings.
 
 A copy you build yourself from source has **no crash reporting at all**. In that case:

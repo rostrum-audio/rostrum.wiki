@@ -21,7 +21,7 @@ still work through PipeWire's PulseAudio service (`pipewire-pulse`). See
 
 ### Is there a package, Flatpak or AppImage?
 
-There is an AppImage. The current version is 0.4.0, published as an x86_64 AppImage that updates
+There is an AppImage. The current version is 0.5.0, published as an x86_64 AppImage that updates
 itself. It needs glibc 2.43 or newer. There is no distribution package or Flatpak yet; on other
 systems, build from source. See [Installation](Installation).
 

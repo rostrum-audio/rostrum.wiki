@@ -3,7 +3,7 @@ Deck buttons, KDE Connect commands, or your own scripts. The same controls are o
 D-Bus for programs that prefer it.
 
 With the AppImage there is no `rostrum` command: run the AppImage file with the same options, for
-example `~/Applications/Rostrum-0.4.0-x86_64.AppImage --no-start --toggle-mic`.
+example `~/Applications/Rostrum-0.5.0-x86_64.AppImage --no-start --toggle-mic`.
 
 Nothing listens on the network. D-Bus is local to your desktop session, so only programs running
 as you, on this computer, can use these controls.
@@ -20,8 +20,8 @@ when Rostrum is not running instead of starting it.
   command, such as `rostrum --no-start --action panic_mute` or
   `rostrum --no-start --set-volume music=40%`.
 - **OpenDeck:** use Rostrum's own plugin instead (**Settings → Integrations → OpenDeck →
-  Install**). With Rostrum 0.4.0 it has four actions, Toggle mic, Panic mute, Switch scene and
-  Toggle bus mute, and the mic and bus keys show whether they are muted. See the
+  Install**). With Rostrum 0.5.0 it has eight actions, Toggle mic, Panic mute, Switch scene, Toggle bus
+  mute, Volume down, Volume up, Studio Voice and Push to talk, and the mic and bus keys show whether they are muted. See the
   [README](https://github.com/rostrum-audio/rostrum#opendeck).
 
 ## Everything else

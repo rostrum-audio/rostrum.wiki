@@ -58,7 +58,7 @@ testing, and X11 is a fallback. See the [FAQ](FAQ).
 
 ## Status
 
-The current version is **[0.4.0](https://github.com/rostrum-audio/rostrum/releases/tag/v0.4.0)**,
+The current version is **[0.5.0](https://github.com/rostrum-audio/rostrum/releases/tag/v0.5.0)**,
 available as an x86_64 AppImage that updates itself, or built from source. It needs PipeWire 1.4 or
 newer. There is no distribution package or Flatpak yet. The
 [changelog](https://github.com/rostrum-audio/rostrum/blob/main/CHANGELOG.md) lists what changed in

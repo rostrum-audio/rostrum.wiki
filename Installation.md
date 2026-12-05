@@ -5,17 +5,17 @@ installed into your home folder. This page covers both, and how to update or rem
 ## The AppImage
 
 The current release is
-[Rostrum 0.4.0](https://github.com/rostrum-audio/rostrum/releases/tag/v0.4.0). Download
-[Rostrum-0.4.0-x86_64.AppImage](https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/Rostrum-0.4.0-x86_64.AppImage)
-and [SHA256SUMS](https://github.com/rostrum-audio/rostrum/releases/download/v0.4.0/SHA256SUMS)
+[Rostrum 0.5.0](https://github.com/rostrum-audio/rostrum/releases/tag/v0.5.0). Download
+[Rostrum-0.5.0-x86_64.AppImage](https://github.com/rostrum-audio/rostrum/releases/download/v0.5.0/Rostrum-0.5.0-x86_64.AppImage)
+and [SHA256SUMS](https://github.com/rostrum-audio/rostrum/releases/download/v0.5.0/SHA256SUMS)
 into the same folder, then:
 
 ```sh
 sha256sum -c SHA256SUMS
-chmod +x Rostrum-0.4.0-x86_64.AppImage
-./Rostrum-0.4.0-x86_64.AppImage
+chmod +x Rostrum-0.5.0-x86_64.AppImage
+./Rostrum-0.5.0-x86_64.AppImage
 # If FUSE is unavailable:
-./Rostrum-0.4.0-x86_64.AppImage --appimage-extract-and-run
+./Rostrum-0.5.0-x86_64.AppImage --appimage-extract-and-run
 ```
 
 What it needs:
@@ -97,7 +97,7 @@ Get the source, and check out the release you want:
 ```sh
 git clone https://github.com/rostrum-audio/rostrum.git
 cd rostrum
-git checkout v0.4.0
+git checkout v0.5.0
 ```
 
 Build and install into `~/.local`:
@@ -145,7 +145,7 @@ Rostrum checks once a day whether a new version is out. You can turn this off; s
   ```sh
   cd rostrum
   git fetch --tags
-  git checkout v0.4.0   # the new release's tag
+  git checkout v0.5.0   # the new release's tag
   cmake --build build
   cmake --install build --prefix ~/.local
   ```
